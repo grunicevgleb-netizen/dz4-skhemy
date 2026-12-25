@@ -1,0 +1,23 @@
+version smelter-1 smelter
+version station-1 station
+version belt-1 belt
+version belt-2 belt
+version inserter-1 inserter
+version inserter-2 inserter
+version power-1 power
+version power-2 power
+rule smelter
+depends smelter-1 belt-1 belt-2
+depends smelter-1 inserter-1 inserter-2
+rule belt1
+depends belt-1 inserter-1
+depends belt-1 power-2
+rule belt2
+depends belt-2 inserter-2
+depends belt-2 power-1
+rule conflict
+conflicts inserter-2 power-2
+rule station
+depends station-1 belt-2
+depends station-1 power-2
+require smelter-1
